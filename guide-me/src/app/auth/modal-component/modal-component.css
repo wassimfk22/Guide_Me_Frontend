@@ -1,0 +1,298 @@
+/* Styles pour Modal Component - À intégrer dans modal-component.ts */
+/* Remplacez la section styles: [`...`] par ces styles */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px) saturate(180%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(193, 39, 45, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(170, 21, 27, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 70%),
+    linear-gradient(135deg, #C1272D 0%, #AA151B 50%, #006600 100%);
+  background-size: 400% 400%, 400% 400%, 400% 400%, 100% 100%;
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 25px;
+  padding: 45px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 
+    0 20px 60px rgba(193, 39, 45, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    inset 0 0 60px rgba(255, 215, 0, 0.1);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1), modalGradient 20s ease infinite, modalGlow 4s ease-in-out infinite;
+  text-align: center;
+  border: 3px solid rgba(255, 215, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 215, 0, 0.05) 50px,
+      rgba(255, 215, 0, 0.05) 100px
+    );
+  animation: modalShimmer 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.modal-box::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 215, 0, 0.03) 3deg,
+      transparent 6deg
+    );
+  animation: modalRotate 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes modalGradient {
+  0%, 100% { 
+    background-position: 0% 50%, 100% 50%, 50% 0%, 0% 0%; 
+  }
+  50% { 
+    background-position: 100% 50%, 0% 50%, 50% 100%, 0% 0%; 
+  }
+}
+
+@keyframes modalGlow {
+  0%, 100% {
+    box-shadow: 
+      0 20px 60px rgba(193, 39, 45, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.3),
+      inset 0 0 60px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 25px 70px rgba(193, 39, 45, 0.5),
+      0 0 50px rgba(255, 215, 0, 0.4),
+      inset 0 0 80px rgba(255, 215, 0, 0.15);
+  }
+}
+
+@keyframes modalShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes modalRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-icon {
+  font-size: 90px;
+  margin-bottom: 25px;
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes bounceIn {
+  0% { 
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1.2) rotate(20deg);
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  font-size: 32px;
+  color: white;
+  margin-bottom: 18px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 
+    0 3px 15px rgba(0,0,0,0.4),
+    0 0 30px rgba(255, 215, 0, 0.6),
+    0 0 60px rgba(255, 215, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.modal-message {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 35px;
+  line-height: 1.7;
+  white-space: pre-line;
+  font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-modal {
+  padding: 16px 40px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-modal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-modal:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  color: white;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.btn-cancel:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+}
+
+.btn-confirm {
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-confirm.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-confirm.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-confirm.warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-confirm.info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-confirm.question {
+  background: linear-gradient(135deg, #C1272D, #AA151B);
+  box-shadow: 0 6px 20px rgba(193, 39, 45, 0.4);
+}
+
+.btn-confirm:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.btn-confirm:disabled,
+.btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-confirm:disabled:hover,
+.btn-cancel:disabled:hover {
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .modal-box {
+    padding: 35px 25px;
+  }
+  
+  .modal-title {
+    font-size: 26px;
+  }
+  
+  .modal-icon {
+    font-size: 70px;
+  }
+  
+  .btn-modal {
+    padding: 14px 30px;
+    font-size: 15px;
+  }
+}

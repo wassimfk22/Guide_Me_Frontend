@@ -1,0 +1,39 @@
+<!-- src/app/tourist/navbar-tourist/navbar-tourist.html -->
+<nav class="navbar-tourist">
+  <div class="navbar-brand" (click)="goToHome()">
+    <span class="logo">⚽ Guide 2030</span>
+  </div>
+  
+  <div class="navbar-actions">
+    <div class="btn-nav-wrapper">
+      <button class="btn-nav" (click)="goToNotifications()">
+        🔔 Notifications
+      </button>
+      <span class="notif-badge" *ngIf="notificationCount > 0">
+        {{ notificationCount }}
+      </span>
+    </div>
+    
+    <button class="btn-nav" (click)="goToReservations()">
+      📋 Mes réservations
+    </button>
+    
+    <button class="btn-nav btn-logout" (click)="logout()">
+      🚪 Déconnexion
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL -->
+<app-modal
+  [isVisible]="modal.isVisible"
+  [title]="modal.title"
+  [message]="modal.message"
+  [type]="modal.type"
+  [confirmText]="modal.confirmText"
+  [cancelText]="modal.cancelText"
+  [showCancel]="modal.showCancel"
+  [loading]="modal.loading"
+  (confirmed)="onModalConfirm()"
+  (cancelled)="onModalCancel()"
+></app-modal>

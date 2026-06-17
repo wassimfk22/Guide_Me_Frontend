@@ -1,0 +1,316 @@
+/* src/app/tourist/mes-reservations/mes-reservations.component.css */
+
+.reservations-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 25px 20px;
+  position: relative;
+}
+
+/* Pattern */
+.reservations-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle, rgba(193, 39, 45, 0.02) 2px, transparent 2px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.btn-back {
+  background: white;
+  border: 2px solid #C1272D;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: #C1272D;
+  box-shadow: 0 4px 12px rgba(193, 39, 45, 0.2);
+  margin-bottom: 25px;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-back:hover {
+  background: #C1272D;
+  color: white;
+  transform: translateX(-5px);
+}
+
+.header h1 {
+  font-size: 42px;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #C1272D 0%, #AA151B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* EMPTY STATE */
+.no-reservations {
+  text-align: center;
+  margin-top: 100px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.empty-icon {
+  font-size: 120px;
+  margin-bottom: 30px;
+  opacity: 0.6;
+}
+
+.no-reservations h2 {
+  font-size: 32px;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.no-reservations p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 35px;
+}
+
+.btn-explore {
+  background: linear-gradient(135deg, #C1272D 0%, #AA151B 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(193, 39, 45, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-explore:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(193, 39, 45, 0.4);
+}
+
+/* LISTE RÉSERVATIONS */
+.reservations-list {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.reservation-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  border-left: 6px solid #C1272D;
+  animation: slideInLeft 0.6s ease-out;
+  transition: all 0.3s;
+}
+
+.reservation-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.guide-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.guide-avatar {
+  font-size: 50px;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #C1272D 0%, #AA151B 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(193, 39, 45, 0.3);
+}
+
+.guide-name {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+  font-weight: 800;
+}
+
+.dates-count {
+  font-size: 15px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* STATUT BADGES */
+.statut-badge {
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.statut-attente {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+  color: white;
+}
+
+.statut-confirmee {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+}
+
+.statut-refusee {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+}
+
+.statut-annulee {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  color: white;
+}
+
+/* DATES */
+.card-dates {
+  margin-bottom: 25px;
+}
+
+.dates-label {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.dates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.date-badge {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1a1a1a;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s;
+}
+
+.date-badge:hover {
+  border-color: #C1272D;
+  transform: translateY(-2px);
+}
+
+/* ACTIONS */
+.card-actions {
+  margin-top: 20px;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancel:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+/* MESSAGES */
+.success-message,
+.error-message,
+.warning-message {
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+}
+
+.success-message {
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+  color: #28a745;
+  border: 2px solid #28a745;
+}
+
+.error-message {
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(200, 35, 51, 0.1) 100%);
+  color: #dc3545;
+  border: 2px solid #dc3545;
+}
+
+.warning-message {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.1) 0%, rgba(90, 98, 104, 0.1) 100%);
+  color: #6c757d;
+  border: 2px solid #6c757d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .card-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .guide-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .dates-list {
+    justify-content: center;
+  }
+}

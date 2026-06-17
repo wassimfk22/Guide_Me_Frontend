@@ -1,0 +1,100 @@
+<!-- src/app/tourist/mes-reservations/mes-reservations.html -->
+<div class="reservations-container">
+  
+  <!-- Header -->
+  <header class="header">
+    <button class="btn-back" (click)="goBack()">
+      ← Accueil
+    </button>
+    
+    <h1>📋 Mes Réservations</h1>
+    <p class="subtitle">{{ reservationsList.length }} réservation(s)</p>
+  </header>
+  
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <p>Chargement de vos réservations...</p>
+  </div>
+  
+  <!-- Aucune réservation -->
+  <div *ngIf="!loading && reservationsList.length === 0" class="no-reservations">
+    <div class="empty-icon">📭</div>
+    <h2>Aucune réservation</h2>
+    <p>Vous n'avez pas encore réservé de guide</p>
+    <button class="btn-explore" (click)="goBack()">
+      Explorer les guides
+    </button>
+  </div>
+  
+  <!-- Liste des réservations -->
+  <div *ngIf="!loading && reservationsList.length > 0" class="reservations-list">
+    
+    <div *ngFor="let reservation of reservationsList" class="reservation-card">
+      
+      <!-- Header de la carte -->
+      <div class="card-header">
+        <div class="guide-info">
+          <span class="guide-avatar">👤</span>
+          <div>
+            <h3 class="guide-name">{{ reservation.guideNom }}</h3>
+            <span class="dates-count">
+              📅 {{ reservation.dates.length }} jour(s)
+            </span>
+          </div>
+        </div>
+        
+        <span 
+          class="statut-badge" 
+          [ngClass]="getStatutClass(reservation.statut)"
+        >
+          {{ getStatutLabel(reservation.statut) }}
+        </span>
+      </div>
+      
+      <!-- Dates -->
+      <div class="card-dates">
+        <p class="dates-label">Dates réservées :</p>
+        <div class="dates-list">
+          <span 
+            *ngFor="let date of reservation.dates" 
+            class="date-badge"
+          >
+            {{ date | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="card-actions">
+        
+        <!-- Bouton Annuler (si EN_ATTENTE) -->
+        <button 
+          *ngIf="canCancel(reservation.statut)"
+          class="btn-cancel"
+          (click)="annulerReservation(reservation.reservationId)"
+        >
+          🚫 Annuler
+        </button>
+        
+        <!-- Message si confirmée -->
+        <div *ngIf="reservation.statut === 'CONFIRMEE'" class="success-message">
+          ✅ Réservation confirmée ! Profitez bien de votre visite
+        </div>
+        
+        <!-- Message si refusée -->
+        <div *ngIf="reservation.statut === 'REFUSEE'" class="error-message">
+          ❌ Le guide a refusé cette réservation
+        </div>
+        
+        <!-- Message si annulée -->
+        <div *ngIf="reservation.statut === 'ANNULEE'" class="warning-message">
+          🚫 Vous avez annulé cette réservation
+        </div>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>

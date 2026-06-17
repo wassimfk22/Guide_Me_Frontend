@@ -1,0 +1,60 @@
+<!-- src/app/tourist/home/home.html -->
+<app-navbar-tourist></app-navbar-tourist>
+
+<div class="home-container">
+  
+  <!-- Header -->
+  <header class="header">
+    <h1>Guide 2030</h1>
+    <p class="subtitle">Trouvez votre guide local pour la Coupe du Monde 2030</p>
+  </header>
+  
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <p>Chargement des pays...</p>
+  </div>
+  
+  <!-- Liste des pays -->
+  <div *ngIf="!loading" class="pays-grid">
+    
+    <div 
+      *ngFor="let pays of paysList" 
+      class="pays-card"
+      [attr.data-tagline]="getCountryTagline(pays.nom)"
+      (click)="goToGuides(pays.id)"
+    >
+      <div class="pays-flag">
+        <img [src]="getFlagUrl(pays.nom)" [alt]="'Drapeau de ' + pays.nom" />
+      </div>
+      
+      <h2 class="pays-name">{{ pays.nom }}</h2>
+      
+      <p class="pays-desc">Découvrez nos guides locaux</p>
+      
+      <button class="btn-explore">
+        <span>Explorer →</span>
+      </button>
+    </div>
+    
+  </div>
+  
+  <!-- Footer info -->
+  <div class="info-section">
+    <h3>Comment ça marche ?</h3>
+    <div class="steps">
+      <div class="step">
+        <span class="step-number">1</span>
+        <p>Choisissez un pays</p>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <p>Trouvez votre guide</p>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <p>Réservez en ligne</p>
+      </div>
+    </div>
+  </div>
+  
+</div>

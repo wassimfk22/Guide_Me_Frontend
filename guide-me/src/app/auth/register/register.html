@@ -1,0 +1,201 @@
+<!-- src/app/auth/register/register.component.html -->
+<div class="register-container">
+  <div class="register-card">
+    <h1>Guide 2030</h1>
+    <h2>Inscription</h2>
+
+    <div class="role-selection">
+      <p class="instruction">Choisissez votre profil :</p>
+
+      <div class="role-buttons">
+        <button class="role-btn tourist-btn" (click)="selectRole('TOURIST')">
+          <span class="role-icon">🧳</span>
+          <span class="role-title">TOURISTE</span>
+          <span class="role-desc">Je cherche un guide</span>
+        </button>
+
+        <button class="role-btn guide-btn" (click)="selectRole('GUIDE')">
+          <span class="role-icon">🎯</span>
+          <span class="role-title">GUIDE</span>
+          <span class="role-desc">Je propose mes services</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Login -->
+    <div class="login-section-register">
+      <h3 class="login-section-title">Déjà un compte ?</h3>
+      <p class="login-section-subtitle">
+        Connectez-vous pour accéder à votre espace<br>
+        et gérer vos réservations 🎯
+      </p>
+      
+      <a 
+        routerLink="/auth/login" 
+        class="login-cta"
+      >
+        <span>Se connecter</span>
+        <span class="login-cta-icon">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL FORMULAIRE D'INSCRIPTION -->
+  <div
+    class="register-modal-overlay"
+    *ngIf="selectedRole && isRegisterModalOpen"
+    (click)="closeRegisterModal()"
+  >
+    <div class="register-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" (click)="closeRegisterModal()">✕</button>
+
+      <h3 *ngIf="selectedRole === 'TOURIST'">Inscription Touriste</h3>
+      <h3 *ngIf="selectedRole === 'GUIDE'">Inscription Guide</h3>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <form id="register-form" (ngSubmit)="onRegister()">
+
+        <!-- CHAMPS COMMUNS -->
+        <div class="form-group">
+          <label>Username *</label>
+          <input
+            type="text"
+            [(ngModel)]="username"
+            name="username"
+            placeholder="Votre username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Âge *</label>
+          <input
+            type="number"
+            [(ngModel)]="age"
+            name="age"
+            placeholder="Votre âge"
+            min="18"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email *</label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="votre@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Mot de passe *</label>
+          <input
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Minimum 3 caractères"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone *</label>
+          <input
+            type="tel"
+            [(ngModel)]="telephone"
+            name="telephone"
+            placeholder="+212 6XX XX XX XX"
+            required
+          />
+        </div>
+
+        <!-- CHAMPS SPÉCIFIQUES TOURISTE -->
+        <div *ngIf="selectedRole === 'TOURIST'">
+          <div class="form-group">
+            <label>Pays d'origine *</label>
+            <select [(ngModel)]="paysOrigineId" name="paysOrigineId" required>
+              <option [value]="null">Sélectionnez un pays</option>
+              <option *ngFor="let pays of paysList" [value]="pays.id">
+                {{ pays.nom }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CHAMPS SPÉCIFIQUES GUIDE -->
+        <div *ngIf="selectedRole === 'GUIDE'">
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea
+              [(ngModel)]="description"
+              name="description"
+              placeholder="Décrivez votre expérience en tant que guide (minimum 20 caractères)"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Langues parlées *</label>
+            <input
+              type="text"
+              [(ngModel)]="langues"
+              name="langues"
+              placeholder="Français, Arabe, Anglais..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Ville *</label>
+            <input
+              type="number"
+              [(ngModel)]="villeId"
+              name="villeId"
+              placeholder="ID de votre ville (temporaire)"
+              required
+            />
+            <small>Note : Entrez l'ID de votre ville (1, 2, 3...)</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prix Demi-journée (€) *</label>
+              <input
+                type="number"
+                [(ngModel)]="prixDemiJournee"
+                name="prixDemiJournee"
+                placeholder="50"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Prix Journée (€) *</label>
+              <input
+                type="number"
+                [(ngModel)]="prixJournee"
+                name="prixJournee"
+                placeholder="90"
+                min="0"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="loading" class="btn-register">
+          <span *ngIf="!loading">S'inscrire</span>
+          <span *ngIf="loading">Inscription...</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

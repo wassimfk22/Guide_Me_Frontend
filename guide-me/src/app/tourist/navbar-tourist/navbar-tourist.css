@@ -1,0 +1,320 @@
+/* src/app/tourist/navbar-tourist/navbar-tourist.css - Thème WC 2030 */
+
+.navbar-tourist {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(193, 39, 45, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(170, 21, 27, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 70%),
+    linear-gradient(135deg, #C1272D 0%, #AA151B 50%, #006600 100%);
+  background-size: 400% 400%, 400% 400%, 400% 400%, 100% 100%;
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 
+    0 6px 25px rgba(193, 39, 45, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    inset 0 0 60px rgba(255, 215, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid rgba(255, 215, 0, 0.5);
+  backdrop-filter: blur(15px) saturate(180%);
+  overflow: hidden;
+  animation: slideDown 0.6s ease-out, navbarGradient 20s ease infinite, navbarGlow 4s ease-in-out infinite;
+}
+
+.navbar-tourist::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 215, 0, 0.05) 50px,
+      rgba(255, 215, 0, 0.05) 100px
+    );
+  animation: navbarShimmer 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar-tourist::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 215, 0, 0.03) 3deg,
+      transparent 6deg
+    );
+  animation: navbarRotate 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes navbarGradient {
+  0%, 100% { 
+    background-position: 0% 50%, 100% 50%, 50% 0%, 0% 0%; 
+  }
+  50% { 
+    background-position: 100% 50%, 0% 50%, 50% 100%, 0% 0%; 
+  }
+}
+
+@keyframes navbarGlow {
+  0%, 100% {
+    box-shadow: 
+      0 6px 25px rgba(193, 39, 45, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.3),
+      inset 0 0 60px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 6px 30px rgba(193, 39, 45, 0.5),
+      0 0 50px rgba(255, 215, 0, 0.4),
+      inset 0 0 80px rgba(255, 215, 0, 0.15);
+  }
+}
+
+@keyframes navbarShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes navbarRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-brand {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.08);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 
+    0 3px 15px rgba(0,0,0,0.4),
+    0 0 30px rgba(255, 215, 0, 0.6),
+    0 0 60px rgba(255, 215, 0, 0.3);
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #FFD700 0%,
+    #FFF 25%,
+    #FFD700 50%,
+    #FFF 75%,
+    #FFD700 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: logoShimmer 3s linear infinite;
+}
+
+@keyframes logoShimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #F1BF00, transparent);
+  transition: width 0.3s;
+}
+
+.navbar-brand:hover .logo::after {
+  width: 100%;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-nav-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-nav {
+  background: rgba(20, 20, 20, 0.3);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(15px) saturate(180%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 15px rgba(0,0,0,0.2),
+    0 0 20px rgba(255, 215, 0, 0.1);
+  z-index: 2;
+}
+
+.btn-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-nav:hover::before {
+  left: 100%;
+}
+
+.btn-nav:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: #C1272D;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,0.4),
+    0 0 30px rgba(255, 215, 0, 0.4);
+  border-color: rgba(255, 215, 0, 0.8);
+}
+
+.btn-logout {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.btn-logout:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border-color: #ef4444;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.notif-badge {
+  background: linear-gradient(135deg, #FF0000, #DC2626);
+  color: white;
+  border-radius: 50%;
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  box-shadow: 
+    0 3px 10px rgba(255, 0, 0, 0.5),
+    0 0 20px rgba(255, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+  border: 2px solid white;
+  padding: 0 6px;
+  line-height: 1;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 3px 10px rgba(255, 0, 0, 0.5),
+      0 0 20px rgba(255, 0, 0, 0.3);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 
+      0 5px 15px rgba(255, 0, 0, 0.7),
+      0 0 30px rgba(255, 0, 0, 0.5);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-tourist {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .logo {
+    font-size: 24px;
+  }
+  
+  .navbar-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .btn-nav {
+    padding: 10px 20px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 140px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-nav {
+    font-size: 13px;
+    padding: 9px 16px;
+    min-width: 120px;
+  }
+  
+  .logo {
+    font-size: 22px;
+  }
+}

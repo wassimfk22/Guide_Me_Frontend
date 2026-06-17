@@ -1,0 +1,84 @@
+<!-- src/app/auth/login/login.component.html -->
+<div class="login-container">
+  <div class="login-card">
+    <h1>Guide 2030</h1>
+    <h2>Connexion</h2>
+    
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    
+    <!-- Formulaire -->
+    <form (ngSubmit)="onLogin()">
+      
+      <!-- Username -->
+      <div class="form-group">
+        <label>Username</label>
+        <input 
+          type="text" 
+          [(ngModel)]="username" 
+          name="username"
+          placeholder="Entrez votre username"
+          required
+        />
+      </div>
+      
+      <!-- Password -->
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input 
+          type="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Entrez votre mot de passe"
+          required
+        />
+      </div>
+      
+      <!-- Bouton Submit -->
+      <button 
+        type="submit" 
+        [disabled]="loading"
+        class="btn-login"
+      >
+        <span *ngIf="!loading">Se connecter</span>
+        <span *ngIf="loading">Connexion...</span>
+      </button>
+      
+    </form>
+    
+    <!-- Section inscription -->
+    <div class="register-section">
+      <h3 class="register-title">Pas encore de compte ?</h3>
+      <p class="register-subtitle">
+        Rejoignez la communauté et vivez l'expérience<br>
+        Coupe du Monde 2030 🏆
+      </p>
+      
+      <a 
+        routerLink="/auth/register" 
+        class="register-cta"
+      >
+        <span>S'inscrire maintenant</span>
+        <span class="register-cta-icon">→</span>
+      </a>
+
+      <div class="register-benefits">
+        <div class="benefit-item">
+          <span class="benefit-icon">⚡</span>
+          <span>Inscription rapide</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🎟️</span>
+          <span>Accès complet</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🏆</span>
+          <span>100% gratuit</span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>

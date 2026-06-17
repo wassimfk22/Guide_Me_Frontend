@@ -1,0 +1,410 @@
+<!-- src/app/guide/dashboard/guide-dashboard.html -->
+<div class="dashboard-container">
+  
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1>🎯 Guide Dashboard</h1>
+      <p class="welcome" *ngIf="guide">Bienvenue, <strong>{{ guide.username }}</strong> !</p>
+    </div>
+    
+    <button class="btn-logout" (click)="logout()">
+      🚪 Déconnexion
+    </button>
+  </header>
+  
+  <!-- NAVIGATION TABS -->
+  <nav class="tabs-nav">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'demandes'"
+      (click)="changeTab('demandes')"
+    >
+      📋 Demandes
+      <span class="badge" *ngIf="demandes.length > 0">{{ demandes.length }}</span>
+    </button>
+    
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'confirmees'"
+      (click)="changeTab('confirmees')"
+    >
+      ✅ Confirmées
+    </button>
+    
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'historique'"
+      (click)="changeTab('historique')"
+    >
+      📚 Historique
+    </button>
+    
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'disponibilites'"
+      (click)="changeTab('disponibilites')"
+    >
+      📅 Disponibilités
+    </button>
+    
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab === 'profil'"
+      (click)="changeTab('profil')"
+    >
+      👤 Profil
+    </button>
+  </nav>
+  
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    <p>Chargement...</p>
+  </div>
+  
+  <!-- ============================================
+       ONGLET: DEMANDES EN ATTENTE
+       ============================================ -->
+  <div *ngIf="!loading && activeTab === 'demandes'" class="tab-content">
+    
+    <div class="section-header">
+      <h2>📋 Demandes en attente</h2>
+      <p>{{ demandes.length }} demande(s)</p>
+    </div>
+    
+    <div *ngIf="demandes.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p>Aucune demande en attente</p>
+    </div>
+    
+    <div class="reservations-grid" *ngIf="demandes.length > 0">
+      <div *ngFor="let demande of demandes" class="reservation-card">
+        
+        <div class="card-header">
+          <div class="tourist-info">
+            <span class="tourist-avatar">👤</span>
+            <div>
+              <h3>{{ demande.touristeUsername }}</h3>
+              <span class="dates-count">📅 {{ demande.nombreJours }} jour(s)</span>
+            </div>
+          </div>
+          
+          <span class="statut-badge statut-attente">
+            ⏳ En attente
+          </span>
+        </div>
+        
+        <div class="card-dates">
+          <p class="dates-label">Dates demandées :</p>
+          <div class="dates-list">
+            <span *ngFor="let date of demande.dates" class="date-badge">
+              {{ date | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="card-actions">
+          <button 
+            class="btn-accept"
+            (click)="accepterDemande(demande.reservationId)"
+          >
+            ✅ Accepter
+          </button>
+          
+          <button 
+            class="btn-refuse"
+            (click)="refuserDemande(demande.reservationId)"
+          >
+            ❌ Refuser
+          </button>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- ============================================
+       ONGLET: RÉSERVATIONS CONFIRMÉES
+       ============================================ -->
+  <div *ngIf="!loading && activeTab === 'confirmees'" class="tab-content">
+    
+    <div class="section-header">
+      <h2>✅ Réservations confirmées</h2>
+      <p>{{ confirmees.length }} réservation(s)</p>
+    </div>
+    
+    <div *ngIf="confirmees.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p>Aucune réservation confirmée</p>
+    </div>
+    
+    <div class="reservations-grid" *ngIf="confirmees.length > 0">
+      <div *ngFor="let reservation of confirmees" class="reservation-card confirmed">
+        
+        <div class="card-header">
+          <div class="tourist-info">
+            <span class="tourist-avatar">👤</span>
+            <div>
+              <h3>{{ reservation.touristeUsername }}</h3>
+              <p class="contact">📱 {{ reservation.touristeTelephone }}</p>
+              <span class="dates-count">📅 {{ reservation.nombreJours }} jour(s)</span>
+            </div>
+          </div>
+          
+          <span class="statut-badge statut-confirmee">
+            ✅ Confirmée
+          </span>
+        </div>
+        
+        <div class="card-dates">
+          <p class="dates-label">Dates de la visite :</p>
+          <div class="dates-list">
+            <span *ngFor="let date of reservation.dates" class="date-badge confirmed-date">
+              {{ date | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- ============================================
+       ONGLET: HISTORIQUE
+       ============================================ -->
+  <div *ngIf="!loading && activeTab === 'historique'" class="tab-content">
+    
+    <div class="section-header">
+      <h2>📚 Historique complet</h2>
+      <p>{{ historique.length }} réservation(s)</p>
+    </div>
+    
+    <div *ngIf="historique.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p>Aucun historique</p>
+    </div>
+    
+    <div class="reservations-grid" *ngIf="historique.length > 0">
+      <div *ngFor="let reservation of historique" class="reservation-card">
+        
+        <div class="card-header">
+          <div class="tourist-info">
+            <span class="tourist-avatar">👤</span>
+            <div>
+              <h3>{{ reservation.touristeUsername }}</h3>
+              <span class="dates-count">📅 {{ reservation.nombreJours }} jour(s)</span>
+            </div>
+          </div>
+          
+          <span 
+            class="statut-badge" 
+            [ngClass]="getStatutClass(reservation.statut)"
+          >
+            {{ getStatutLabel(reservation.statut) }}
+          </span>
+        </div>
+        
+        <div class="card-dates">
+          <p class="dates-label">Dates :</p>
+          <div class="dates-list">
+            <span *ngFor="let date of reservation.dates" class="date-badge">
+              {{ date | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- ============================================
+       ONGLET: DISPONIBILITÉS
+       ============================================ -->
+  <div *ngIf="!loading && activeTab === 'disponibilites'" class="tab-content">
+    
+    <div class="section-header">
+      <h2>📅 Mes disponibilités</h2>
+      <p>{{ disponibilites.length }} date(s)</p>
+    </div>
+    
+    <!-- Formulaire ajout -->
+    <div class="add-disponibilite">
+      <h3>➕ Ajouter une date</h3>
+      <div class="add-form">
+        <input 
+          type="date" 
+          [(ngModel)]="nouvelleDate"
+          class="date-input"
+        />
+        <button 
+          class="btn-add"
+          (click)="ajouterDisponibilite()"
+        >
+          ✅ Ajouter
+        </button>
+      </div>
+    </div>
+    
+    <!-- Bouton suppression multiple -->
+    <div class="bulk-actions" *ngIf="disponibilites.length > 0">
+      <p>{{ selectedDates.length }} date(s) sélectionnée(s)</p>
+      <button 
+        *ngIf="selectedDates.length > 0"
+        class="btn-delete-bulk"
+        (click)="supprimerSelection()"
+      >
+        🗑️ Supprimer la sélection
+      </button>
+    </div>
+    
+    <!-- Liste -->
+    <div *ngIf="disponibilites.length === 0" class="empty-state">
+      <div class="empty-icon">📭</div>
+      <p>Aucune disponibilité</p>
+    </div>
+    
+    <div class="disponibilites-grid" *ngIf="disponibilites.length > 0">
+      <div 
+        *ngFor="let dispo of disponibilites" 
+        class="dispo-card"
+        [class.selected]="isDateSelected(dispo.id)"
+        [class.reserved]="dispo.statut === 'RESERVE'"
+        (click)="dispo.statut === 'LIBRE' && toggleDateSelection(dispo.id)"
+      >
+        <input 
+          type="checkbox"
+          [checked]="isDateSelected(dispo.id)"
+          [disabled]="dispo.statut === 'RESERVE'"
+          (click)="$event.stopPropagation()"
+        />
+        
+        <div class="dispo-date">
+          <span class="date-day">{{ dispo.date | date:'dd' }}</span>
+          <span class="date-month">{{ dispo.date | date:'MMM' }}</span>
+          <span class="date-year">{{ dispo.date | date:'yyyy' }}</span>
+        </div>
+        
+        <span 
+          class="statut-badge" 
+          [ngClass]="getStatutClass(dispo.statut)"
+        >
+          {{ getStatutLabel(dispo.statut) }}
+        </span>
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- ============================================
+       ONGLET: PROFIL
+       ============================================ -->
+  <div *ngIf="!loading && activeTab === 'profil'" class="tab-content">
+    
+    <div class="profile-section" *ngIf="guide">
+      
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <span class="avatar-icon">👤</span>
+        </div>
+        
+        <div class="profile-info">
+          <h2>{{ guide.username }}</h2>
+          
+          <div class="info-row">
+            <span class="label">📧 Email :</span>
+            <span>{{ guide.email }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">📱 Téléphone :</span>
+            <span>{{ guide.telephone }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">🎂 Âge :</span>
+            <span>{{ guide.age }} ans</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">📍 Ville :</span>
+            <span>{{ guide.ville }}, {{ guide.pays }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">🗣️ Langues :</span>
+            <span>{{ guide.langues }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">⭐ Note moyenne :</span>
+            <span>{{ guide.noteMoyenne.toFixed(1) }} / 5 ({{ guide.nombreAvis }} avis)</span>
+          </div>
+          
+          <div class="info-row full">
+            <span class="label">📝 Description :</span>
+            <p>{{ guide.description }}</p>
+          </div>
+          
+          <div class="pricing-info">
+            <div class="price-item">
+              <span class="price-label">💰 Demi-journée</span>
+              <span class="price-value">{{ guide.prixDemiJournee }}€</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">💰 Journée complète</span>
+              <span class="price-value">{{ guide.prixJournee }}€</span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+      <!-- Bouton modifier profil -->
+      <div class="edit-profile-btn-container">
+        <button class="btn-edit-profile" (click)="editProfile()">
+          ✏️ Modifier mon profil
+        </button>
+      </div>
+      
+      <!-- Avis -->
+      <div class="avis-section">
+        <h3>⭐ Mes avis ({{ avisList.length }})</h3>
+        
+        <div *ngIf="avisList.length === 0" class="empty-state">
+          <p>Aucun avis pour le moment</p>
+        </div>
+        
+        <div class="avis-list" *ngIf="avisList.length > 0">
+          <div *ngFor="let avis of avisList" class="avis-card">
+            <div class="avis-header">
+              <span class="avis-author">{{ avis.touristeUsername }}</span>
+              <span class="avis-stars">{{ '⭐'.repeat(avis.note) }}</span>
+            </div>
+            <p class="avis-comment">{{ avis.commentaire }}</p>
+            <span class="avis-date">{{ avis.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+<!-- MODAL COMPONENT -->
+<app-modal
+  [isVisible]="modal.isVisible"
+  [title]="modal.title"
+  [message]="modal.message"
+  [type]="modal.type"
+  [confirmText]="modal.confirmText"
+  [cancelText]="modal.cancelText"
+  [showCancel]="modal.showCancel"
+  [loading]="modal.loading"
+  (confirmed)="onModalConfirm()"
+  (cancelled)="onModalCancel()"
+></app-modal>

@@ -1,0 +1,34 @@
+<!-- notifications.component.html -->
+<app-navbar-tourist></app-navbar-tourist>
+
+<div class="notifications-container">
+  <div class="header">
+    <h1>Notifications</h1>
+    <button 
+      *ngIf="notifications.length > 0"
+      class="btn-delete-all"
+      (click)="deleteAll()"
+    >
+      Tout supprimer
+    </button>
+  </div>
+  
+  <div *ngIf="loading" class="loading">Chargement...</div>
+  
+  <div *ngIf="!loading && notifications.length === 0" class="no-notifications">
+    <p>🔔 Aucune notification</p>
+  </div>
+  
+  <div class="notifications-list" *ngIf="!loading && notifications.length > 0">
+    <div *ngFor="let notif of notifications" class="notification-card">
+      <div class="notif-icon">🔔</div>
+      <div class="notif-content">
+        <p class="notif-message">{{ notif.message }}</p>
+        <span class="notif-date">{{ notif.dateEnvoi | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <button class="btn-delete" (click)="deleteNotification(notif.id)">
+        ✕
+      </button>
+    </div>
+  </div>
+</div>

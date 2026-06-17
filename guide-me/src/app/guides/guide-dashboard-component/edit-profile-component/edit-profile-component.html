@@ -1,0 +1,232 @@
+<!-- src/app/guides/edit-profile/edit-profile.component.html -->
+<div class="edit-profile-container">
+  
+  <!-- HEADER -->
+  <div class="page-header">
+    <button class="btn-back" (click)="onCancel()">
+      ← Retour au dashboard
+    </button>
+    
+    <div class="header-content">
+      <h1>✏️ Modifier mon profil</h1>
+      <p>Mettez à jour vos informations professionnelles</p>
+    </div>
+  </div>
+  
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Chargement de votre profil...</p>
+  </div>
+  
+  <!-- FORMULAIRE -->
+  <div *ngIf="!loading" class="form-container">
+    
+    <form (ngSubmit)="onSubmit()" class="edit-form">
+      
+      <!-- Message d'erreur global -->
+      <div *ngIf="errorMessage" class="error-message">
+        ⚠️ {{ errorMessage }}
+      </div>
+      
+      <!-- DESCRIPTION -->
+      <div class="form-group">
+        <label>
+          📝 Description professionnelle *
+          <span 
+            class="char-counter" 
+            [ngClass]="getDescriptionCountClass()"
+          >
+            {{ getDescriptionCount() }}
+          </span>
+        </label>
+        
+        <textarea
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Décrivez votre expérience en tant que guide..."
+          rows="4"
+          maxlength="90"
+          required
+          [class.input-error]="description && description.length < 5"
+        ></textarea>
+        
+        <small class="help-text">
+          ℹ️ Minimum 5 caractères, maximum 90 caractères
+        </small>
+      </div>
+      
+      <!-- LANGUES -->
+      <div class="form-group">
+        <label>🗣️ Langues parlées *</label>
+        
+        <input
+          type="text"
+          [(ngModel)]="langues"
+          name="langues"
+          placeholder="Exemple : Français, Arabe, Anglais, Espagnol"
+          required
+          [class.input-error]="langues && langues.trim().length === 0"
+        />
+        
+        <small class="help-text">
+          ℹ️ Séparez les langues par des virgules
+        </small>
+      </div>
+      
+      <!-- TARIFS -->
+      <div class="pricing-section">
+        <h3>💰 Tarification</h3>
+        
+        <div class="pricing-grid">
+          
+          <!-- Prix demi-journée -->
+          <div class="form-group">
+            <label>Demi-journée (€) *</label>
+            
+            <div class="price-input-wrapper">
+              <span class="currency-symbol">€</span>
+              <input
+                type="number"
+                [(ngModel)]="prixDemiJournee"
+                name="prixDemiJournee"
+                placeholder="50"
+                min="0"
+                step="1"
+                required
+                [class.input-error]="prixDemiJournee !== null && prixDemiJournee < 0"
+              />
+            </div>
+            
+            <small class="help-text">
+              ℹ️ Prix pour une demi-journée de visite
+            </small>
+          </div>
+          
+          <!-- Prix journée -->
+          <div class="form-group">
+            <label>Journée complète (€) *</label>
+            
+            <div class="price-input-wrapper">
+              <span class="currency-symbol">€</span>
+              <input
+                type="number"
+                [(ngModel)]="prixJournee"
+                name="prixJournee"
+                placeholder="90"
+                min="0"
+                step="1"
+                required
+                [class.input-error]="prixJournee !== null && prixJournee < 0"
+              />
+            </div>
+            
+            <small class="help-text">
+              ℹ️ Prix pour une journée complète
+            </small>
+          </div>
+          
+        </div>
+        
+        <!-- Avertissement prix -->
+        <div 
+          *ngIf="prixJournee !== null && prixDemiJournee !== null && prixJournee < prixDemiJournee" 
+          class="warning-box"
+        >
+          ⚠️ Le prix journée doit être supérieur ou égal au prix demi-journée
+        </div>
+      </div>
+      
+      <!-- ACTIONS -->
+      <div class="form-actions">
+        
+        <button 
+          type="button" 
+          class="btn-cancel"
+          (click)="onCancel()"
+          [disabled]="saving"
+        >
+          ❌ Annuler
+        </button>
+        
+        <button 
+          type="submit" 
+          class="btn-save"
+          [disabled]="saving || !hasChanges()"
+        >
+          <span *ngIf="!saving">✅ Enregistrer les modifications</span>
+          <span *ngIf="saving">⏳ Enregistrement...</span>
+        </button>
+        
+      </div>
+      
+      <!-- Info modifications -->
+      <div *ngIf="!hasChanges()" class="info-box">
+        ℹ️ Aucune modification détectée
+      </div>
+      
+    </form>
+    
+    <!-- PREVIEW CARD -->
+    <div class="preview-card">
+      <h3>👁️ Aperçu de votre profil</h3>
+      
+      <div class="preview-content">
+        
+        <div class="preview-avatar">
+          <span>👤</span>
+        </div>
+        
+        <div class="preview-info">
+          
+          <div class="preview-row">
+            <span class="preview-label">Description :</span>
+            <p class="preview-value">
+              {{ description || 'Aucune description' }}
+            </p>
+          </div>
+          
+          <div class="preview-row">
+            <span class="preview-label">Langues :</span>
+            <span class="preview-value">
+              {{ langues || 'Non spécifié' }}
+            </span>
+          </div>
+          
+          <div class="preview-pricing">
+            <div class="preview-price-item">
+              <span class="preview-price-label">Demi-journée</span>
+              <span class="preview-price-value">
+                {{ prixDemiJournee !== null ? prixDemiJournee : '--' }}€
+              </span>
+            </div>
+            
+            <div class="preview-price-item">
+              <span class="preview-price-label">Journée</span>
+              <span class="preview-price-value">
+                {{ prixJournee !== null ? prixJournee : '--' }}€
+              </span>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+</div>
+
+<!-- MODAL COMPONENT -->
+<app-modal
+  [isVisible]="modal.isVisible"
+  [title]="modal.title"
+  [message]="modal.message"
+  [type]="modal.type"
+  [confirmText]="modal.confirmText"
+  [cancelText]="modal.cancelText"
+  [showCancel]="modal.showCancel"
+  [loading]="modal.loading"
+  (confirmed)="onModalConfirm()"
+  (cancelled)="onModalCancel()"
+></app-modal>

@@ -1,0 +1,671 @@
+/* src/app/auth/register/register.component.css - Thème WC 2030 */
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #006233 0%,
+    #C1272D 25%,
+    #FF0000 50%,
+    #F1BF00 75%,
+    #AA151B 100%
+  );
+  background-size: 400% 400%;
+  animation: worldCupGradient 20s ease infinite;
+  padding: 60px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes worldCupGradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 75%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 25%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Drapeaux en arrière-plan */
+.register-container::before {
+  /* content: '🇪🇸'; */
+  position: absolute;
+  font-size: 180px;
+  opacity: 0.06;
+  top: 10%;
+  right: 5%;
+  animation: float 7s ease-in-out infinite;
+}
+
+.register-container::after {
+  /* content: '🇵🇹'; */
+  position: absolute;
+  font-size: 150px;
+  opacity: 0.06;
+  bottom: 10%;
+  left: 5%;
+  animation: float 9s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+.register-card {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(193, 39, 45, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(170, 21, 27, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 70%),
+    linear-gradient(135deg, #C1272D 0%, #AA151B 50%, #006600 100%);
+  background-size: 400% 400%, 400% 400%, 400% 400%, 100% 100%;
+  backdrop-filter: blur(20px) saturate(180%);
+  padding: 40px 35px;
+  border-radius: 22px;
+  box-shadow: 
+    0 20px 60px rgba(193, 39, 45, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    inset 0 0 60px rgba(255, 215, 0, 0.1);
+  width: 100%;
+  max-width: 700px;
+  border: 3px solid rgba(255, 215, 0, 0.5);
+  animation: fadeIn 0.8s ease-out, registerGradient 20s ease infinite, registerGlow 4s ease-in-out infinite;
+  position: relative;
+}
+
+.register-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.register-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 215, 0, 0.05) 50px,
+      rgba(255, 215, 0, 0.05) 100px
+    );
+  animation: registerShimmer 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes registerGradient {
+  0%, 100% { 
+    background-position: 0% 50%, 100% 50%, 50% 0%, 0% 0%; 
+  }
+  50% { 
+    background-position: 100% 50%, 0% 50%, 50% 100%, 0% 0%; 
+  }
+}
+
+@keyframes registerGlow {
+  0%, 100% {
+    box-shadow: 
+      0 20px 60px rgba(193, 39, 45, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.3),
+      inset 0 0 60px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 25px 70px rgba(193, 39, 45, 0.5),
+      0 0 50px rgba(255, 215, 0, 0.4),
+      inset 0 0 80px rgba(255, 215, 0, 0.15);
+  }
+}
+
+@keyframes registerShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Titres */
+h1 {
+  text-align: center;
+  background: linear-gradient(
+    90deg,
+    #FFD700 0%,
+    #FFF 25%,
+    #FFD700 50%,
+    #FFF 75%,
+    #FFD700 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  animation: shimmer 3s linear infinite;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+h2 {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 35px;
+  font-size: 22px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+h3 {
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 
+    0 2px 8px rgba(0,0,0,0.3),
+    0 0 20px rgba(255, 215, 0, 0.6);
+  position: relative;
+  z-index: 1;
+}
+
+/* Sélection du rôle */
+.role-selection {
+  margin: 35px 0;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.instruction {
+  text-align: center;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.role-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.role-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 18px;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.role-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.role-btn:hover::before {
+  left: 100%;
+}
+
+.role-btn:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.tourist-btn:hover {
+  border-color: rgba(255, 215, 0, 0.8);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 102, 51, 0.4);
+}
+
+.guide-btn:hover {
+  border-color: rgba(255, 215, 0, 0.8);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 30px rgba(193, 39, 45, 0.4);
+}
+
+.role-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.role-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.role-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Section Login dans Register */
+.login-section-register {
+  text-align: center;
+  margin-top: 35px;
+  padding: 35px 30px 25px;
+  border-top: 2px solid rgba(255, 215, 0, 0.4);
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.login-section-register::before {
+  content: '⚽';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  background: linear-gradient(135deg, #006233, #006600);
+  padding: 5px 5px;
+  border-radius: 50%;
+  box-shadow: 
+    0 4px 15px rgba(0, 102, 51, 0.4),
+    0 0 30px rgba(0, 102, 51, 0.3);
+  animation: pulseGlow 2s ease-in-out infinite;
+  border: 2px solid rgba(255, 215, 0, 0.6);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    transform: translateX(-50%) scale(1);
+    box-shadow: 
+      0 4px 15px rgba(255, 215, 0, 0.4),
+      0 0 30px rgba(255, 215, 0, 0.3);
+  }
+  50% { 
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 
+      0 6px 20px rgba(255, 215, 0, 0.5),
+      0 0 40px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.login-section-title {
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.login-section-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 25px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  padding: 0 10px;
+}
+
+.login-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 45px;
+  background: linear-gradient(135deg, #006233 0%, #006600 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 17px;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 6px 20px rgba(0, 102, 51, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  cursor: pointer;
+}
+
+.login-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.login-cta:hover::before {
+  width: 350px;
+  height: 350px;
+}
+
+.login-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 10px 35px rgba(0, 102, 51, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 215, 0, 0.6);
+}
+
+.login-cta:active {
+  transform: translateY(-1px) scale(1);
+}
+
+.login-cta-icon {
+  font-size: 20px;
+  transition: transform 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.login-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.login-cta:hover .login-cta-icon {
+  transform: translateX(5px);
+}
+
+/* MODAL REGISTER */
+.register-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px) saturate(180%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20000;
+  padding: 20px;
+}
+
+.register-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 84vh;
+  overflow: auto;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(193, 39, 45, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(170, 21, 27, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.15) 0%, transparent 70%),
+    linear-gradient(135deg, #C1272D 0%, #AA151B 50%, #006600 100%);
+  background-size: 400% 400%, 400% 400%, 400% 400%, 100% 100%;
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255, 215, 0, 0.35) inset;
+  border: 3px solid rgba(255, 215, 0, 0.6);
+  position: relative;
+}
+
+.register-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 215, 0, 0.05) 50px,
+      rgba(255, 215, 0, 0.05) 100px
+    );
+  animation: registerShimmer 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.register-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(20, 20, 20, 0.3);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: #C1272D;
+  border-color: rgba(255, 215, 0, 0.8);
+}
+
+/* Messages d'erreur */
+.error-message {
+  background: rgba(220, 53, 69, 0.3);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  text-align: center;
+  border: 2px solid rgba(220, 53, 69, 0.5);
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* Formulaire */
+.form-group {
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(255, 215, 0, 0.8);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 0 0 4px rgba(255, 215, 0, 0.2),
+    0 4px 12px rgba(193, 39, 45, 0.3);
+  transform: translateY(-2px);
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+select option {
+  background: #1a1a1a;
+  color: white;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+small {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn-register {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #C1272D 0%, #AA151B 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 20px rgba(193, 39, 45, 0.4);
+  margin-top: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-register::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-register:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(193, 39, 45, 0.5);
+}
+
+.btn-register:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .register-card {
+    padding: 35px 25px;
+  }
+  
+  .role-buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  h1 {
+    font-size: 36px;
+  }
+
+  .login-section-register {
+    padding: 30px 20px 20px;
+  }
+
+  .login-section-register::before {
+    font-size: 28px;
+    padding: 8px 15px;
+  }
+
+  .login-cta {
+    padding: 14px 30px;
+    font-size: 15px;
+  }
+}

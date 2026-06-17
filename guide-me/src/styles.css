@@ -1,0 +1,189 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* src/styles.css - Global styles */
+
+/* ===========================
+   VARIABLES COUPE DU MONDE 2030
+   =========================== */
+:root {
+  /* Couleurs des drapeaux */
+  --maroc-red: #C1272D;
+  --maroc-green: #006233;
+  --espagne-red: #AA151B;
+  --espagne-yellow: #F1BF00;
+  --portugal-green: #006600;
+  --portugal-red: #FF0000;
+  
+  /* Couleurs principales */
+  --primary: linear-gradient(135deg, #C1272D 0%, #AA151B 50%, #FF0000 100%);
+  --primary-solid: #C1272D;
+  --secondary: #006233;
+  --accent: #F1BF00;
+  
+  /* Couleurs UI */
+  --success: #28a745;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --info: #17a2b8;
+  
+  /* Gris */
+  --dark: #1a1a1a;
+  --medium: #666;
+  --light: #f5f5f5;
+  --white: #ffffff;
+  
+  /* Ombres */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.15);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+  --shadow-xl: 0 12px 32px rgba(0,0,0,0.25);
+  
+  /* Animations */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===========================
+   RESET & BASE
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 100%);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   PATTERN BACKGROUND FOOTBALL
+   =========================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(193, 39, 45, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(0, 102, 51, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 20%, rgba(241, 191, 0, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===========================
+   SCROLLBAR CUSTOM
+   =========================== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-solid);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A01F24;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* ===========================
+   LOADING SPINNER
+   =========================== */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading::before {
+  content: '⚽';
+  display: block;
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: spin 1s linear infinite;
+}
+
+.loading p {
+  font-size: 18px;
+  color: var(--medium);
+  font-weight: 500;
+}

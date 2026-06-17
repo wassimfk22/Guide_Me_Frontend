@@ -1,0 +1,568 @@
+/* ================== GLOBAL - THÈME COUPE DU MONDE 2030 ================== */
+.reservations-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(
+    135deg,
+    #006233 0%,    /* Vert Maroc */
+    #C1272D 25%,   /* Rouge Maroc */
+    #FF0000 50%,   /* Rouge Portugal */
+    #FFD700 75%,   /* Or FIFA */
+    #AA151B 100%   /* Rouge Espagne */
+  );
+  background-size: 400% 400%;
+  animation: worldCupGradient 20s ease infinite;
+  font-family: 'Segoe UI', 'Arial', system-ui, sans-serif;
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animation gradient fluide des couleurs des pays hôtes */
+@keyframes worldCupGradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 75%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 25%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pattern FIFA en arrière-plan */
+.reservations-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================== HEADER ================== */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(
+    90deg,
+    #FFD700 0%,
+    #FFF 25%,
+    #FFD700 50%,
+    #FFF 75%,
+    #FFD700 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: rgba(255, 215, 0, 0.15);
+  border-radius: 50px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* ================== LOADING ================== */
+.loading {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ================== LIST ================== */
+.reservations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================== CARD - Design Premium ================== */
+.reservation-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 0 60px rgba(255, 215, 0, 0.1);
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Drapeaux en watermark alternés */
+.reservation-card::before {
+  content: "🇲🇦";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 8rem;
+  opacity: 0.06;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.reservation-card:nth-child(2n)::before {
+  content: "🇵🇹";
+}
+
+.reservation-card:nth-child(3n)::before {
+  content: "🇪🇸";
+}
+
+/* Effet ballon de foot subtil */
+.reservation-card::after {
+  content: "⚽";
+  position: absolute;
+  bottom: -15px;
+  left: -15px;
+  font-size: 4rem;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.reservation-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 215, 0, 0.3) inset,
+    0 0 80px rgba(255, 215, 0, 0.25);
+  border-color: rgba(255, 215, 0, 0.5);
+}
+
+/* ================== HEADER CARD ================== */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.guide-info {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.guide-avatar {
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 255, 255, 0.2));
+  padding: 0.5rem;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.guide-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dates-count {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  background: rgba(255, 215, 0, 0.15);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+/* ================== STATUS - Style FIFA Premium ================== */
+.statut-badge {
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.statut-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  to {
+    left: 100%;
+  }
+}
+
+.statut-badge.en-attente {
+  background: linear-gradient(135deg, #FCD34D, #F59E0B);
+  color: #000;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.statut-badge.confirmee {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.5);
+}
+
+.statut-badge.refusee {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+}
+
+.statut-badge.annulee {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.5);
+}
+
+/* ================== DATES - Style Élégant ================== */
+.card-dates {
+  margin-top: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.dates-label {
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  color: #FFD700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.date-badge {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 255, 255, 0.15));
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.date-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.35), rgba(255, 255, 255, 0.25));
+}
+
+/* ================== ACTIONS ================== */
+.card-actions {
+  margin-top: 1.5rem;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #DC2626, #991B1B);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cancel::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-cancel:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-cancel:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.6);
+}
+
+.btn-cancel:active {
+  transform: scale(0.98);
+}
+
+/* ================== MESSAGES - Design Moderne ================== */
+.success-message,
+.error-message,
+.warning-message {
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+  animation: messageSlide 0.5s ease;
+  backdrop-filter: blur(10px);
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.success-message {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.2));
+  border: 2px solid rgba(16, 185, 129, 0.5);
+  color: #D1FAE5;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.error-message {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.2));
+  border: 2px solid rgba(239, 68, 68, 0.5);
+  color: #FEE2E2;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.warning-message {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), rgba(234, 88, 12, 0.2));
+  border: 2px solid rgba(249, 115, 22, 0.5);
+  color: #FED7AA;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+/* ================== EMPTY STATE - Design Attrayant ================== */
+.no-reservations {
+  text-align: center;
+  padding: 5rem 2rem;
+  animation: fadeIn 0.8s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.empty-icon {
+  font-size: 6rem;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.no-reservations h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #FFD700, #FFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.no-reservations p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.btn-explore {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #FFD700, #F59E0B);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-explore::before {
+  content: "⚽";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  transition: left 0.4s ease;
+}
+
+.btn-explore:hover::before {
+  left: 10px;
+}
+
+.btn-explore:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+  padding-left: 3.5rem;
+}
+
+.btn-explore:active {
+  transform: scale(1.05);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+  .reservations-container {
+    padding: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .reservations-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .reservation-card {
+    padding: 1.5rem;
+  }
+
+  .guide-name {
+    font-size: 1.2rem;
+  }
+
+  .empty-icon {
+    font-size: 4rem;
+  }
+}
+
+/* ================== SCROLL BAR PERSONNALISÉE ================== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FFD700, #F59E0B);
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #F59E0B, #FFD700);
+}

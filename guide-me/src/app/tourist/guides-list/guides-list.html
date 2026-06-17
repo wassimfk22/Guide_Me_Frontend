@@ -1,0 +1,101 @@
+<div class="guides-container">
+  
+  <!-- Header -->
+  <header class="header">
+    <button class="btn-back" (click)="goBack()">
+      ← Retour
+    </button>
+    
+    <h1>Guides au {{ paysNom }}</h1>
+    <p class="subtitle">{{ filteredGuides.length }} guide(s) disponible(s)</p>
+  </header>
+  
+  <!-- Barre de recherche -->
+  <div class="search-section">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+        placeholder="Rechercher par ville (ex: Casablanca, Rabat...)"
+        class="search-input"
+      />
+      <button class="btn-search" (click)="onSearch()">
+        🔍 Rechercher
+      </button>
+      <button 
+        *ngIf="searchTerm" 
+        class="btn-clear" 
+        (click)="clearSearch()"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+  
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <p>Chargement des guides...</p>
+  </div>
+  
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && filteredGuides.length === 0" class="no-results">
+    <p>😕 Aucun guide trouvé</p>
+    <button class="btn-reset" (click)="clearSearch()">
+      Réinitialiser la recherche
+    </button>
+  </div>
+  
+  <!-- Liste des guides -->
+  <div *ngIf="!loading && filteredGuides.length > 0" class="guides-grid">
+    
+    <div 
+      *ngFor="let guide of filteredGuides" 
+      class="guide-card"
+      (click)="goToGuideProfile(guide.id)"
+    >
+      
+      <!-- Avatar -->
+      <div class="guide-avatar">
+        <span class="avatar-icon">👤</span>
+      </div>
+      
+      <!-- Infos -->
+      <div class="guide-info">
+        <h3 class="guide-name">{{ guide.nom }}</h3>
+        
+        <p class="guide-languages">
+          🗣️ {{ guide.langues }}
+        </p>
+        
+        <!-- Note -->
+        <div class="guide-rating">
+          <span class="stars">
+            ⭐ {{ guide.noteMoyenne > 0 ? guide.noteMoyenne.toFixed(1) : 'Nouveau' }}
+          </span>
+        </div>
+        
+        <!-- Prix -->
+        <div class="guide-pricing">
+          <div class="price-item">
+            <span class="price-label">Demi-journée</span>
+            <span class="price-value">{{ guide.prixDemiJournee }}€</span>
+          </div>
+          <div class="price-item">
+            <span class="price-label">Journée</span>
+            <span class="price-value">{{ guide.prixJournee }}€</span>
+          </div>
+        </div>
+        
+        <!-- Bouton -->
+        <button class="btn-view">
+          Voir le profil →
+        </button>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>
